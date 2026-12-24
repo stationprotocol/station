@@ -1,0 +1,208 @@
+/* ==========================================================================
+   Neue Layout Kit — Shells
+   Six named region sets, declared with one attribute: data-shell.
+   A shell arranges regions; regions are declared with data-region.
+   Shells switch at the size-class thresholds (compact 0 · medium 600 ·
+   expanded 905 · large 1280 · xlarge 1920). Because a container query can
+   never restyle its own container — and the shell attribute may sit on
+   <body>, where containment would break fixed-position chrome — these
+   thresholds are keyed on the viewport. True container adaptation via a
+   shell-root wrapper is tracked in the roadmap.
+
+   app      nav · toolbar · content · inspector · bar    default product screen
+   browse   nav · panel · toolbar · content · bar        an index and the thing it indexes
+   canvas   nav · toolbar · surface · dock · inspector   editors — chrome floats, surface pans
+   reading  toolbar · content · inspector                articles + docs at a measure
+   site     toolbar · sections · footer                  marketing/docs — the page scrolls
+   focus    content · panel                              one task, no navigation
+   ========================================================================== */
+
+[data-shell] { min-height: 100dvh; }
+
+/* In an app-family shell the REGION is the frame. A container capped at a
+   document width and centred inside a pane leaves symmetrical dead gutters
+   and makes a dense screen look unfinished. */
+[data-shell="app"],
+[data-shell="browse"],
+[data-shell="canvas"] { --frame: none; }
+
+/* ==========================================================================
+   app — nav rail · toolbar · content · inspector · bar
+   compact: bar becomes bottom navigation, nav collapses to drawer
+   ========================================================================== */
+[data-shell="app"] {
+  /* A grid column sized by its content lets a wide toolbar push the whole
+     screen past the viewport — which is how a dense app screen ends up
+     scrolling sideways on a phone. Every column is explicitly zero-floored. */
+  grid-template-columns: minmax(0, 1fr);
+  display: grid;
+  min-height: 100dvh;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas: "toolbar" "content" "bar";
+}
+[data-shell="app"] > [data-region="nav"]       { grid-area: nav; display: none; }
+[data-shell="app"] > [data-region="toolbar"]   { grid-area: toolbar; }
+[data-shell="app"] > [data-region="content"]   { grid-area: content; min-width: 0; overflow-y: auto; }
+[data-shell="app"] > [data-region="inspector"] { grid-area: inspector; display: none; }
+[data-shell="app"] > [data-region="bar"]       { grid-area: bar; }
+
+/* The shell's own grid cannot respond to itself as a container; it switches
+   on the viewport at the same size-class thresholds. Its regions respond to
+   the container. */
+@media (min-width: 905px) {
+  [data-shell="app"] {
+  /* A grid column sized by its content lets a wide toolbar push the whole
+     screen past the viewport — which is how a dense app screen ends up
+     scrolling sideways on a phone. Every column is explicitly zero-floored. */
+  grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: var(--sidebar) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas:
+      "nav toolbar"
+      "nav content";
+  }
+  [data-shell="app"] > [data-region="nav"] { display: block; border-inline-end: 1px solid var(--color-outline); }
+  [data-shell="app"] > [data-region="bar"] { display: none; }
+}
+@media (min-width: 1280px) {
+  [data-shell="app"][data-has-inspector] {
+    grid-template-columns: var(--sidebar) minmax(0, 1fr) 320px;
+    grid-template-areas:
+      "nav toolbar toolbar"
+      "nav content inspector";
+  }
+  [data-shell="app"][data-has-inspector] > [data-region="inspector"] {
+    display: block;
+    border-inline-start: 1px solid var(--color-outline);
+    overflow-y: auto;
+  }
+}
+
+/* ==========================================================================
+   browse — nav · panel (index) · toolbar · content (detail) · bar
+   compact: index and detail are alternate screens; here the panel stacks first
+   ========================================================================== */
+[data-shell="browse"] {
+  grid-template-columns: minmax(0, 1fr);
+  display: grid;
+  min-height: 100dvh;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  grid-template-areas: "toolbar" "panel" "content" "bar";
+}
+[data-shell="browse"] > [data-region="nav"]     { grid-area: nav; display: none; }
+[data-shell="browse"] > [data-region="panel"]   { grid-area: panel; min-width: 0; }
+[data-shell="browse"] > [data-region="toolbar"] { grid-area: toolbar; }
+[data-shell="browse"] > [data-region="content"] { grid-area: content; min-width: 0; }
+[data-shell="browse"] > [data-region="bar"]     { grid-area: bar; }
+
+@media (min-width: 905px) {
+  [data-shell="browse"] {
+  grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: 72px 320px minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas:
+      "nav toolbar toolbar"
+      "nav panel   content";
+  }
+  [data-shell="browse"] > [data-region="nav"] { display: block; border-inline-end: 1px solid var(--color-outline); }
+  [data-shell="browse"] > [data-region="panel"] { border-inline-end: 1px solid var(--color-outline); overflow-y: auto; }
+  [data-shell="browse"] > [data-region="bar"] { display: none; }
+}
+
+/* ==========================================================================
+   canvas — the surface pans; chrome floats above it
+   ========================================================================== */
+[data-shell="canvas"] {
+  position: relative;
+  display: grid;
+  min-height: 100dvh;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: "toolbar" "surface";
+}
+[data-shell="canvas"] > [data-region="toolbar"] { grid-area: toolbar; z-index: var(--z-nav); }
+[data-shell="canvas"] > [data-region="surface"] { grid-area: surface; overflow: hidden; position: relative; }
+[data-shell="canvas"] > [data-region="dock"] {
+  position: absolute;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  inset-block-end: var(--s-5);
+  z-index: var(--z-nav);
+}
+[data-shell="canvas"] > [data-region="inspector"] {
+  position: absolute;
+  inset-block-start: calc(var(--nav-h) + var(--s-8));
+  inset-inline-end: var(--s-5);
+  width: 280px;
+  max-height: calc(100% - var(--nav-h) - var(--s-12));
+  overflow-y: auto;
+  z-index: var(--z-nav);
+  display: none;
+}
+@media (min-width: 905px) {
+  [data-shell="canvas"] > [data-region="inspector"] { display: block; }
+}
+
+/* ==========================================================================
+   reading — the documentation shell: symmetric rails around a measure
+   Both rails are --rail (one token) so the column is truly centred; at the
+   `large` size class the right rail is an empty spacer, at xlarge it holds
+   the TOC. Below `expanded`: single column, sidebar -> drawer.
+   ========================================================================== */
+[data-shell="reading"] {
+  display: block;
+}
+[data-shell="reading"] > [data-region="content"] { min-width: 0; }
+[data-shell="reading"] .reading-grid {
+  display: grid;
+  gap: var(--s-10);
+  max-width: var(--frame, var(--shell));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  grid-template-columns: minmax(0, 1fr);
+}
+[data-shell="reading"] [data-region="sidebar"],
+[data-shell="reading"] [data-region="toc"] { display: none; }
+
+@media (min-width: 905px) {
+  [data-shell="reading"] .reading-grid { grid-template-columns: var(--rail) minmax(0, 1fr) var(--rail); }
+  [data-shell="reading"] [data-region="sidebar"] { display: block; }
+}
+@media (min-width: 1280px) {
+  [data-shell="reading"] [data-region="toc"] { display: block; }
+}
+
+/* ==========================================================================
+   site — marketing and docs home: the page itself scrolls
+   ========================================================================== */
+[data-shell="site"] { display: flex; flex-direction: column; }
+[data-shell="site"] > [data-region="sections"] { flex: 1; }
+
+/* ==========================================================================
+   focus — one task, no navigation
+   ========================================================================== */
+[data-shell="focus"] {
+  display: grid;
+  min-height: 100dvh;
+  grid-template-columns: minmax(0, 1fr);
+}
+[data-shell="focus"] > [data-region="panel"] { display: none; }
+[data-shell="focus"] > [data-region="content"] {
+  display: grid;
+  place-items: center;
+  padding: var(--s-6) var(--gutter);
+}
+@media (min-width: 905px) {
+  [data-shell="focus"][data-has-panel] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  [data-shell="focus"][data-has-panel] > [data-region="panel"] {
+    display: grid; place-items: center;
+    background: var(--color-surface-2);
+    border-inline-start: 1px solid var(--color-outline);
+    padding: var(--s-10);
+  }
+  /* Each pane centres its own content and keeps a fixed maximum. Pulling the
+     two toward the seam made the task look off-centre in its own half, which
+     is worse than the emptiness it was trying to solve: the thing a person
+     is here to do belongs in the middle of the space it was given. */
+  [data-shell="focus"][data-has-panel] > [data-region="content"] > * { max-width: 400px; width: 100%; }
+  [data-shell="focus"][data-has-panel] > [data-region="panel"] > * { max-width: 42ch; }
+}

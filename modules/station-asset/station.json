@@ -1,0 +1,17 @@
+{
+  "id": "station-asset",
+  "name": "Station colors",
+  "purpose": "Station's color set as tokens, placed at the machine's colors place.",
+  "version": "1.0.0",
+  "status": "stable",
+  "standard": "DESIGN",
+  "requires": [],
+  "provides": [
+    "colors:station"
+  ],
+  "files": [
+    {
+      "path": "colors.json"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "inter-asset",
+  "name": "Inter",
+  "purpose": "The Inter type family, placed at the machine's fonts place.",
+  "version": "1.0.0",
+  "status": "stable",
+  "standard": "DESIGN",
+  "requires": [],
+  "provides": [
+    "font:inter"
+  ],
+  "license": "OFL-1.1",
+  "files": [
+    {
+      "path": "Inter-4.1.zip",
+      "url": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip"
+    }
+  ]
+}

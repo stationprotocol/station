@@ -1,0 +1,9 @@
+{
+  "id": "{{id}}",
+  "name": "{{name}}",
+  "purpose": "{{purpose}}",
+  "version": "{{version}}",
+  "status": "active",
+  "level": 2,
+  "standards": ["DIRECTORY", "WORK", "DESIGN", "CONTENT"]
+}

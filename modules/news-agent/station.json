@@ -1,0 +1,25 @@
+{
+  "id": "news-agent",
+  "name": "News agent",
+  "purpose": "Monitors sources, archives sessions, publishes a digest.",
+  "version": "1.0.0",
+  "status": "stable",
+  "standard": "CONTENT",
+  "requires": [],
+  "provides": [
+    "@news"
+  ],
+  "output": "Library/news",
+  "schedules": [
+    {
+      "name": "monitor",
+      "cadence": "every few hours",
+      "cron": "0 */4 * * *"
+    },
+    {
+      "name": "digest",
+      "cadence": "daily",
+      "cron": "0 7 * * *"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "team-plugin",
+  "name": "Team plugin",
+  "purpose": "The skills a team shares across its machines.",
+  "version": "1.0.0",
+  "status": "stable",
+  "standard": "DIRECTORY",
+  "requires": [
+    "design-skill",
+    "content-skill"
+  ],
+  "provides": [
+    "team"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "neue-asset",
+  "name": "Neue",
+  "purpose": "The default design system: tokens, themes, component specifications, and six layout shells.",
+  "version": "1.0.0",
+  "status": "stable",
+  "standard": "DESIGN",
+  "requires": [],
+  "provides": [
+    "system:neue",
+    "tokens",
+    "shells"
+  ],
+  "files": [
+    {
+      "path": "system.json"
+    },
+    {
+      "path": "shells.css"
+    }
+  ]
+}

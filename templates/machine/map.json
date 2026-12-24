@@ -1,0 +1,18 @@
+{
+  "Inbox": "Inbox",
+  "Projects": "Projects",
+  "Library": "Library",
+  "Memory": "Memory",
+  "Archive": "Archive",
+  "Local": "Local",
+  "Concepts": "Concepts",
+  "Assets": "Assets",
+  "fonts": "Assets/fonts",
+  "icons": "Assets/icons",
+  "colors": "Assets/colors",
+  "logos": "Assets/logos",
+  "brands": "Assets/brands",
+  "images": "Assets/images",
+  "reports": ".station/reports",
+  "news": "Library/news"
+}

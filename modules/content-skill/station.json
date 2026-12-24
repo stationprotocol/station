@@ -1,0 +1,12 @@
+{
+  "id": "content-skill",
+  "name": "Content skill",
+  "purpose": "Write every file by the CONTENT standard.",
+  "version": "1.0.0",
+  "status": "stable",
+  "standard": "CONTENT",
+  "requires": [],
+  "provides": [
+    "content-rules"
+  ]
+}

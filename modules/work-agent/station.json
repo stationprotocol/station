@@ -1,0 +1,20 @@
+{
+  "id": "work-agent",
+  "name": "Work agent",
+  "purpose": "Opens, tracks, and closes a job.",
+  "version": "1.0.0",
+  "status": "stable",
+  "standard": "WORK",
+  "requires": [],
+  "provides": [
+    "@work"
+  ],
+  "output": ".station/jobs",
+  "schedules": [
+    {
+      "name": "job",
+      "cadence": "per job",
+      "cron": null
+    }
+  ]
+}

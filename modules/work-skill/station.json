@@ -1,0 +1,12 @@
+{
+  "id": "work-skill",
+  "name": "Work skill",
+  "purpose": "Open, track, and close a job by the WORK standard.",
+  "version": "1.0.0",
+  "status": "stable",
+  "standard": "WORK",
+  "requires": [],
+  "provides": [
+    "job-session"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "machine-agent",
+  "name": "Machine agent",
+  "purpose": "Walks the root and its projects and reports drift. Never acts unasked.",
+  "version": "1.0.0",
+  "status": "stable",
+  "standard": "MACHINE",
+  "requires": [],
+  "provides": [
+    "@machine"
+  ],
+  "output": ".station/reports",
+  "schedules": [
+    {
+      "name": "walk",
+      "cadence": "weekly",
+      "cron": "0 8 * * 1"
+    }
+  ]
+}

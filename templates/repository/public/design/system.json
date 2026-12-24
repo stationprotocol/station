@@ -1,0 +1,4 @@
+{
+  "system": "neue-asset",
+  "note": "The design system this repository uses. Change the id and run `station check --fix` to switch; run `station add <id>` to update. Deltas belong in overrides.json, never in tokens.json."
+}

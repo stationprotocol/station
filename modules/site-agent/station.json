@@ -1,0 +1,25 @@
+{
+  "id": "site-agent",
+  "name": "Site agent",
+  "purpose": "Keeps README.md, docs/, and public/ current.",
+  "version": "1.0.0",
+  "status": "stable",
+  "standard": "DIRECTORY",
+  "requires": [],
+  "provides": [
+    "@site"
+  ],
+  "output": "public",
+  "schedules": [
+    {
+      "name": "on-change",
+      "cadence": "on change",
+      "cron": null
+    },
+    {
+      "name": "weekly",
+      "cadence": "weekly",
+      "cron": "0 9 * * 1"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "station-skill",
+  "name": "Station skill",
+  "purpose": "Teaches an agent the Station layout: where things live, what state the work is in, and what it may do alone.",
+  "version": "1.0.0",
+  "status": "stable",
+  "standard": "WORK",
+  "requires": [],
+  "provides": [
+    "station"
+  ]
+}

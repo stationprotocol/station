@@ -1,0 +1,12 @@
+# {{name}}
+
+> {{purpose}}
+
+## Pages
+
+- [Home](index.html)
+- [Documentation](docs/index.html)
+
+## Rules
+
+Read `AGENTS.md` at the root of the repository before changing anything.

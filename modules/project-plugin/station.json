@@ -1,0 +1,19 @@
+{
+  "id": "project-plugin",
+  "name": "Project plugin",
+  "purpose": "The modules for one repository.",
+  "version": "1.0.0",
+  "status": "stable",
+  "standard": "DIRECTORY",
+  "requires": [
+    "work-skill",
+    "content-skill",
+    "design-skill",
+    "work-agent",
+    "site-agent",
+    "neue-asset"
+  ],
+  "provides": [
+    "project"
+  ]
+}

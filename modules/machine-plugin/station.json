@@ -1,0 +1,16 @@
+{
+  "id": "machine-plugin",
+  "name": "Machine plugin",
+  "purpose": "The modules for one computer.",
+  "version": "1.0.0",
+  "status": "stable",
+  "standard": "MACHINE",
+  "requires": [
+    "machine-agent",
+    "inbox-agent",
+    "news-agent"
+  ],
+  "provides": [
+    "machine"
+  ]
+}

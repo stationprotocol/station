@@ -1,0 +1,324 @@
+{
+  "generator": "directory/build.js",
+  "standard": "station@1.0.0",
+  "standards": [
+    {
+      "id": "MACHINE",
+      "version": "1.0.0",
+      "path": "standards/MACHINE.md"
+    },
+    {
+      "id": "WORK",
+      "version": "1.0.0",
+      "path": "standards/WORK.md"
+    },
+    {
+      "id": "DIRECTORY",
+      "version": "1.0.0",
+      "path": "standards/DIRECTORY.md"
+    },
+    {
+      "id": "DESIGN",
+      "version": "1.0.0",
+      "path": "standards/DESIGN.md"
+    },
+    {
+      "id": "CONTENT",
+      "version": "1.0.0",
+      "path": "standards/CONTENT.md"
+    }
+  ],
+  "modules": [
+    {
+      "id": "content-skill",
+      "name": "Content skill",
+      "purpose": "Write every file by the CONTENT standard.",
+      "kind": "skill",
+      "version": "1.0.0",
+      "status": "stable",
+      "standard": "CONTENT",
+      "requires": [],
+      "provides": [
+        "content-rules"
+      ],
+      "package": "@stationprotocol/content-skill",
+      "source": "github.com/stationprotocol/station/modules/content-skill"
+    },
+    {
+      "id": "design-skill",
+      "name": "Design skill",
+      "purpose": "Write and keep DESIGN.md and tokens by the DESIGN standard.",
+      "kind": "skill",
+      "version": "1.0.0",
+      "status": "stable",
+      "standard": "DESIGN",
+      "requires": [],
+      "provides": [
+        "design-md",
+        "tokens"
+      ],
+      "package": "@stationprotocol/design-skill",
+      "source": "github.com/stationprotocol/station/modules/design-skill"
+    },
+    {
+      "id": "inbox-agent",
+      "name": "Inbox agent",
+      "purpose": "Sorts Inbox/ into the other places and reports what it could not place.",
+      "kind": "agent",
+      "version": "1.0.0",
+      "status": "stable",
+      "standard": "MACHINE",
+      "requires": [],
+      "provides": [
+        "@inbox"
+      ],
+      "schedules": [
+        {
+          "name": "sort",
+          "cadence": "daily",
+          "cron": "0 6 * * *"
+        }
+      ],
+      "package": "@stationprotocol/inbox-agent",
+      "source": "github.com/stationprotocol/station/modules/inbox-agent"
+    },
+    {
+      "id": "inter-asset",
+      "name": "Inter",
+      "purpose": "The Inter type family, placed at the machine's fonts place.",
+      "kind": "asset",
+      "type": "font",
+      "version": "1.0.0",
+      "status": "stable",
+      "standard": "DESIGN",
+      "requires": [],
+      "provides": [
+        "font:inter"
+      ],
+      "package": "@stationprotocol/inter-asset",
+      "source": "github.com/stationprotocol/station/modules/inter-asset"
+    },
+    {
+      "id": "machine-agent",
+      "name": "Machine agent",
+      "purpose": "Walks the root and its projects and reports drift. Never acts unasked.",
+      "kind": "agent",
+      "version": "1.0.0",
+      "status": "stable",
+      "standard": "MACHINE",
+      "requires": [],
+      "provides": [
+        "@machine"
+      ],
+      "schedules": [
+        {
+          "name": "walk",
+          "cadence": "weekly",
+          "cron": "0 8 * * 1"
+        }
+      ],
+      "package": "@stationprotocol/machine-agent",
+      "source": "github.com/stationprotocol/station/modules/machine-agent"
+    },
+    {
+      "id": "machine-plugin",
+      "name": "Machine plugin",
+      "purpose": "The modules for one computer.",
+      "kind": "plugin",
+      "version": "1.0.0",
+      "status": "stable",
+      "standard": "MACHINE",
+      "requires": [
+        "machine-agent",
+        "inbox-agent",
+        "news-agent"
+      ],
+      "provides": [
+        "machine"
+      ],
+      "package": "@stationprotocol/machine-plugin",
+      "source": "github.com/stationprotocol/station/modules/machine-plugin"
+    },
+    {
+      "id": "neue-asset",
+      "name": "Neue",
+      "purpose": "The default design system: tokens, themes, component specifications, and six layout shells.",
+      "kind": "asset",
+      "type": "system",
+      "version": "1.0.0",
+      "status": "stable",
+      "standard": "DESIGN",
+      "requires": [],
+      "provides": [
+        "system:neue",
+        "tokens",
+        "shells"
+      ],
+      "package": "@stationprotocol/neue-asset",
+      "source": "github.com/stationprotocol/station/modules/neue-asset"
+    },
+    {
+      "id": "news-agent",
+      "name": "News agent",
+      "purpose": "Monitors sources, archives sessions, publishes a digest.",
+      "kind": "agent",
+      "version": "1.0.0",
+      "status": "stable",
+      "standard": "CONTENT",
+      "requires": [],
+      "provides": [
+        "@news"
+      ],
+      "schedules": [
+        {
+          "name": "monitor",
+          "cadence": "every few hours",
+          "cron": "0 */4 * * *"
+        },
+        {
+          "name": "digest",
+          "cadence": "daily",
+          "cron": "0 7 * * *"
+        }
+      ],
+      "package": "@stationprotocol/news-agent",
+      "source": "github.com/stationprotocol/station/modules/news-agent"
+    },
+    {
+      "id": "project-plugin",
+      "name": "Project plugin",
+      "purpose": "The modules for one repository.",
+      "kind": "plugin",
+      "version": "1.0.0",
+      "status": "stable",
+      "standard": "DIRECTORY",
+      "requires": [
+        "work-skill",
+        "content-skill",
+        "design-skill",
+        "work-agent",
+        "site-agent",
+        "neue-asset"
+      ],
+      "provides": [
+        "project"
+      ],
+      "package": "@stationprotocol/project-plugin",
+      "source": "github.com/stationprotocol/station/modules/project-plugin"
+    },
+    {
+      "id": "site-agent",
+      "name": "Site agent",
+      "purpose": "Keeps README.md, docs/, and public/ current.",
+      "kind": "agent",
+      "version": "1.0.0",
+      "status": "stable",
+      "standard": "DIRECTORY",
+      "requires": [],
+      "provides": [
+        "@site"
+      ],
+      "schedules": [
+        {
+          "name": "on-change",
+          "cadence": "on change",
+          "cron": null
+        },
+        {
+          "name": "weekly",
+          "cadence": "weekly",
+          "cron": "0 9 * * 1"
+        }
+      ],
+      "package": "@stationprotocol/site-agent",
+      "source": "github.com/stationprotocol/station/modules/site-agent"
+    },
+    {
+      "id": "station-asset",
+      "name": "Station colors",
+      "purpose": "Station's color set as tokens, placed at the machine's colors place.",
+      "kind": "asset",
+      "type": "colors",
+      "version": "1.0.0",
+      "status": "stable",
+      "standard": "DESIGN",
+      "requires": [],
+      "provides": [
+        "colors:station"
+      ],
+      "package": "@stationprotocol/station-asset",
+      "source": "github.com/stationprotocol/station/modules/station-asset"
+    },
+    {
+      "id": "station-skill",
+      "name": "Station skill",
+      "purpose": "Teaches an agent the Station layout: where things live, what state the work is in, and what it may do alone.",
+      "kind": "skill",
+      "version": "1.0.0",
+      "status": "stable",
+      "standard": "WORK",
+      "requires": [],
+      "provides": [
+        "station"
+      ],
+      "package": "@stationprotocol/station-skill",
+      "source": "github.com/stationprotocol/station/modules/station-skill"
+    },
+    {
+      "id": "team-plugin",
+      "name": "Team plugin",
+      "purpose": "The skills a team shares across its machines.",
+      "kind": "plugin",
+      "version": "1.0.0",
+      "status": "stable",
+      "standard": "DIRECTORY",
+      "requires": [
+        "design-skill",
+        "content-skill"
+      ],
+      "provides": [
+        "team"
+      ],
+      "package": "@stationprotocol/team-plugin",
+      "source": "github.com/stationprotocol/station/modules/team-plugin"
+    },
+    {
+      "id": "work-agent",
+      "name": "Work agent",
+      "purpose": "Opens, tracks, and closes a job.",
+      "kind": "agent",
+      "version": "1.0.0",
+      "status": "stable",
+      "standard": "WORK",
+      "requires": [],
+      "provides": [
+        "@work"
+      ],
+      "schedules": [
+        {
+          "name": "job",
+          "cadence": "per job",
+          "cron": null
+        }
+      ],
+      "package": "@stationprotocol/work-agent",
+      "source": "github.com/stationprotocol/station/modules/work-agent"
+    },
+    {
+      "id": "work-skill",
+      "name": "Work skill",
+      "purpose": "Open, track, and close a job by the WORK standard.",
+      "kind": "skill",
+      "version": "1.0.0",
+      "status": "stable",
+      "standard": "WORK",
+      "requires": [],
+      "provides": [
+        "job-session"
+      ],
+      "package": "@stationprotocol/work-skill",
+      "source": "github.com/stationprotocol/station/modules/work-skill"
+    }
+  ],
+  "apps": []
+}

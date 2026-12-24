@@ -1,0 +1,17 @@
+{
+  "name": "@stationprotocol/station",
+  "version": "1.0.0",
+  "description": "A shared working environment for people and their AI agents: where things live, what state the work is in, and what an agent may do on its own.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://station.center/protocol",
+  "repository": { "type": "git", "url": "git+https://github.com/stationprotocol/station.git" },
+  "bin": { "station": "src/cli.js", "station-mcp": "src/mcp/server.js", "station-system": "tools/system/build.js", "station-logins": "tools/logins/check.js" },
+  "files": ["src", "standards", "modules", "templates", "directory", "tools", "STATION.md", "POLICY.md", "CONDUCT.md", "CHECKLIST.md"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check": "node src/cli.js check",
+    "directory": "node directory/build.js"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "design-skill",
+  "name": "Design skill",
+  "purpose": "Write and keep DESIGN.md and tokens by the DESIGN standard.",
+  "version": "1.0.0",
+  "status": "stable",
+  "standard": "DESIGN",
+  "requires": [],
+  "provides": [
+    "design-md",
+    "tokens"
+  ]
+}

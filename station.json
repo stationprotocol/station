@@ -1,0 +1,15 @@
+{
+  "id": "station",
+  "name": "Station",
+  "purpose": "A shared working environment for people and their AI agents: where things live, what state the work is in, and what an agent may do on its own.",
+  "version": "1.0.0",
+  "status": "stable",
+  "level": 2,
+  "standards": ["DIRECTORY", "WORK", "DESIGN", "CONTENT"],
+  "kept": ["CONDUCT.md"],
+  "landing": "https://station.center/protocol",
+  "organization": "stationprotocol",
+  "role": "protocol",
+  "tier": "open",
+  "sponsor": null
+}
