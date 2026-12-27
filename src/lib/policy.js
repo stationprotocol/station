@@ -99,10 +99,11 @@ export function writeBadges(root, m, level, standards, green) {
   return Object.keys(all).sort().map((f) => path.join(BADGES, f));
 }
 
+/** `verified.svg` names the Station that wrote it, which a newer Station does not make untrue; it only has to be there. */
 export function badgeProblems(root, m, level, standards) {
   const dir = path.join(root, BADGES);
   if (!isDir(dir) || !ls(dir).includes('level.svg')) return [];
-  return Object.entries(badgesOf(m, level, standards)).filter(([f, svg]) => !exists(path.join(dir, f)) || read(path.join(dir, f)) !== svg).map(([f]) => `docs/badges/${f} drifted; run \`station check --badges\``);
+  return Object.entries(badgesOf(m, level, standards)).filter(([f, svg]) => !exists(path.join(dir, f)) || (f !== 'verified.svg' && read(path.join(dir, f)) !== svg)).map(([f]) => `docs/badges/${f} drifted; run \`station check --badges\``);
 }
 
 /** Files a person reads, where a retired name may not appear. */

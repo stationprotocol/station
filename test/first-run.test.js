@@ -79,6 +79,19 @@ test('a scaffold names no command it lacks, needs only a LICENSE to be green, an
   m.cleanup();
 });
 
+test('a badge written by another version of Station stays green; a missing or stale one does not', async () => {
+  const m = tmpMachine(), proj = path.join(m.dir, 'p'), at = (f) => path.join(proj, 'docs', 'badges', f);
+  fs.mkdirSync(proj);
+  await station(['init', '--plugin', 'project', '--cwd', proj]);
+  fs.writeFileSync(path.join(proj, 'LICENSE'), 'MIT\n');
+  await station(['check', '--badges', '--cwd', proj]);
+  fs.writeFileSync(at('verified.svg'), fs.readFileSync(at('verified.svg'), 'utf8').replace(/station \d+\.\d+\.\d+/g, 'station 0.9.0'));
+  assert.equal((await station(['check', '--cwd', proj])).result.ok, true);
+  fs.rmSync(at('verified.svg')); fs.appendFileSync(at('version.svg'), ' ');
+  assert.deepEqual((await station(['check', '--cwd', proj])).result.failures.map((f) => f.area), ['badges', 'badges']);
+  m.cleanup();
+});
+
 test('the npm package holds every file its README and guides link to', () => {
   const out = execFileSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], { cwd: PKG, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], shell: process.platform === 'win32' });
   const packed = Object.values(JSON.parse(out))[0].files.map((f) => f.path);
