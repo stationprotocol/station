@@ -1,6 +1,6 @@
 {
   "name": "@stationprotocol/station",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A shared working environment for people and their AI agents: where things live, what state the work is in, and what an agent may do on its own.",
   "license": "MIT",
   "type": "module",

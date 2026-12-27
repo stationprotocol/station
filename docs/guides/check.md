@@ -122,7 +122,7 @@ An agent's `RULES.md` lists files under `## Never touch`. The first check record
 - uses: actions/setup-node@v4
   with:
     node-version: 22
-- run: npx @stationprotocol/station@1.0.0 check
+- run: npx @stationprotocol/station@1.0.1 check
 ```
 
 `fetch-depth: 0` brings the tags, so the version can be compared with them. Naming the version keeps a later release from changing your result.
