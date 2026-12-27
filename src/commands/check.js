@@ -41,7 +41,7 @@ const lineCount = (text) => text.trimEnd().split('\n').length;
 
 function checkLayout(root, m, surface, fail, warn) {
   const has = (f) => exists(path.join(root, f)), dir = (d) => isDir(path.join(root, d));
-  for (const f of ROOT2) if (!has(f)) fail('layout', `${f} missing (Level 2)`);
+  for (const f of ROOT2) if (!has(f)) fail('layout', `${f} missing (Level 2)${f === 'LICENSE' ? ': choose one and add it; no command writes it' : ''}`);
   const deploy = DEPLOY.some(dir);
   if (shapeOf(root, m) === 'monorepo') {
     for (const d of ['apps', 'packages', 'docs']) if (!dir(d)) fail('layout', `${d}/ missing (Level 2, monorepo shape)`);
@@ -101,7 +101,8 @@ function checkVersion(root, m, fail, warn) {
   if (exists(path.join(root, '.git'))) {
     const r = spawnSync('git', ['-C', root, 'tag', '--list'], { encoding: 'utf8' });
     const last = (r.stdout || '').split('\n').filter((t) => /^v?\d+\.\d+\.\d+$/.test(t)).reduce((a, b) => (a && !newer(b, a) ? a : b), null);
-    if (last && newer(last, m.version)) fail('manifest', `git tag ${last} is newer than station.json ${m.version}`);
+    if (r.status === 0 && !last) warn('manifest', `${m.version} is not tagged yet; this checkout has no version tag`);
+    else if (last && newer(last, m.version)) fail('manifest', `git tag ${last} is newer than station.json ${m.version}`);
     else if (last && newer(m.version, last)) warn('manifest', `${m.version} is not tagged yet; the latest tag is ${last}`);
   }
 }

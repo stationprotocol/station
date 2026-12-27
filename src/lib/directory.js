@@ -5,6 +5,7 @@ import { exists, isDir, ls, readJson, mkdir, rm } from './fs.js';
 import { MODULES_DIR, DIRECTORY_INDEX, cacheDir } from './paths.js';
 import { lookup } from './scope.js';
 import { readManifest } from './manifest.js';
+import { isWeb, secure } from './address.js';
 
 const PACKAGE = /^@[a-z0-9][a-z0-9-]*\/[a-z0-9][a-z0-9-]*$/;
 const isPath = (name) => /^(\.{1,2}(\/|\\|$)|\/|~\/|[A-Za-z]:[\\/])/.test(name);
@@ -14,8 +15,8 @@ const quiet = (cmd, args, what) => {
 };
 
 async function readIndex(url) {
-  if (/^https?:\/\//.test(url)) {
-    const res = await fetch(url);
+  if (isWeb(url)) {
+    const res = await fetch(secure(url, 'directory'));
     if (!res.ok) throw new Error(`directory ${url}: ${res.status}`);
     return res.json();
   }

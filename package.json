@@ -7,7 +7,7 @@
   "homepage": "https://station.center/protocol",
   "repository": { "type": "git", "url": "git+https://github.com/stationprotocol/station.git" },
   "bin": { "station": "src/cli.js", "station-mcp": "src/mcp/server.js", "station-system": "tools/system/build.js", "station-logins": "tools/logins/check.js" },
-  "files": ["src", "standards", "modules", "templates", "directory", "tools", "STATION.md", "POLICY.md", "CONDUCT.md", "CHECKLIST.md"],
+  "files": ["src", "standards", "modules", "templates", "directory", "tools", "STATION.md", "POLICY.md", "CONDUCT.md", "CHECKLIST.md", "docs", "CHANGELOG.md", "ROADMAP.md", "SECURITY.md"],
   "engines": { "node": ">=20" },
   "scripts": {
     "test": "node --test test/*.test.js",

@@ -7,9 +7,10 @@
 Node 20 or newer.
 
 ```
-npm install
-npm test
+node .github/check.mjs    # station check, Level 2
 ```
+
+Add the commands that install, run, and test this repository.
 
 ## Layout
 

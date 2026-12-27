@@ -5,6 +5,11 @@ What changed, by version.
 ## Unreleased
 
 - Two guides: a reference for `station check` and a glossary.
+- `status --launchd` writes every hour, day, month, and weekday the cron field names. Before, a routine every four hours ran hourly and a weekly one ran daily.
+- `status --publish`, `add --directory`, and an asset's remote files refuse plain `http://`, except on this machine.
+- `check` warns when a repository has no version tag at all, not only when an older one exists.
+- `init --plugin project` no longer tells you to run `npm install` and `npm test`, says to add a LICENSE before `check`, and its workflow fetches tags.
+- The npm package includes `docs/`, `CHANGELOG.md`, `ROADMAP.md`, and `SECURITY.md`, which its README links to.
 
 ## 1.0.0 — 2026-12-20
 

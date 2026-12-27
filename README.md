@@ -10,7 +10,7 @@ Node 20 or newer. No runtime dependencies. Every verb answers `--json`.
 
 ```
 npx @stationprotocol/station init                    # a .station/ folder here
-npx @stationprotocol/station init --plugin project   # the full Level 2 layout, leaving existing files alone
+npx @stationprotocol/station init --plugin project   # the full Level 2 layout, leaving existing files alone; then add a LICENSE
 npx @stationprotocol/station check                   # is this repository in shape
 npx @stationprotocol/station add work-skill          # install a module
 ```

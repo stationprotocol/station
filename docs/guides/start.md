@@ -15,6 +15,7 @@ Node 20 or newer. Nothing else.
 ```
 cd my-repo
 station init --plugin project   # writes the Level 2 layout, creating only files that do not exist
+                                # now add a LICENSE: init does not choose one, and check fails without it
 station add project-plugin      # installs its skills, @work, @site, and neue-asset into .station/modules/
 station check                   # green means the repository is in shape
 ```
@@ -42,7 +43,7 @@ cd shared-repo
 station init --scope team
 ```
 
-Point a machine at it: set `team` in `~/Station/.station/config.json` to the team root's path. Set `publish` in the team's `config.json` to a directory or an https address; `station status --publish` writes there. For https, put the key the service gave you in the `STATION_KEY` environment variable; it is never written to a file.
+Point a machine at it: set `team` in `~/Station/.station/config.json` to the team root's path. Set `publish` in the team's `config.json` to a directory or an https address (plain http works only for this machine, such as `http://localhost`); `station status --publish` writes there. For https, put the key the service gave you in the `STATION_KEY` environment variable; it is never written to a file.
 
 ## A workspace without a dotfolder
 

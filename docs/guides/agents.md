@@ -35,7 +35,7 @@ Pipe the output to a model, or hand it to a person. The run is recorded in `.sta
 
 ```
 station status --cron          # crontab lines, one per routine with a cron field
-station status --launchd       # one plist per routine
+station status --launchd       # one plist per routine, with every time its cron field names
 station status --github        # a workflow with one schedule per routine
 ```
 
