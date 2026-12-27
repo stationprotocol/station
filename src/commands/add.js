@@ -3,6 +3,7 @@ import path from 'node:path';
 import { chain, folderOf, machineRoot, modulesAt } from '../lib/scope.js';
 import { resolveModule } from '../lib/directory.js';
 import { KINDS, assetTypeOf, readManifest, validateModule, kindOf } from '../lib/manifest.js';
+import { secure } from '../lib/address.js';
 import { machineMap } from './where.js';
 import os from 'node:os';
 import { cp, exists, rm, write, mkdir } from '../lib/fs.js';
@@ -82,7 +83,7 @@ async function placeAsset(id, manifest, srcDir, root) {
   for (const f of manifest.files) {
     const dest = path.join(dir, f.path);
     try {
-      if (f.url) { const res = await fetch(f.url); if (!res.ok) throw new Error(`${res.status}`); write(dest, Buffer.from(await res.arrayBuffer())); }
+      if (f.url) { const res = await fetch(secure(f.url, 'file')); if (!res.ok) throw new Error(`${res.status}`); write(dest, Buffer.from(await res.arrayBuffer())); }
       else cp(path.join(srcDir, f.path), dest);
       files.push({ path: dest, ok: true });
     } catch (e) { files.push({ path: dest, ok: false, error: e.message }); }

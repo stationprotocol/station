@@ -13,8 +13,9 @@ For an AI agent working in {{name}}. People start at [README.md](README.md).
 
 | Run | Does |
 |---|---|
-| `npm install` | Dependencies |
-| `npm test` | The tests |
+| `node .github/check.mjs` | `station check`, at Level 2 |
+
+Add a row for each command that installs, runs, or tests this repository.
 
 ## Rules
 

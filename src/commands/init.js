@@ -63,7 +63,7 @@ function scaffoldRepository(root, existing, created) {
   if (exists(tokens) && writeIfAbsent(css, tokensToCss(readJson(tokens)))) created.push(`${surface}/design/tokens.css`);
   if (writeIfAbsent(path.join(root, 'index.html'), redirectHtml(surface))) created.push('index.html');
   makeDirs(root, [...(SOURCES.some((d) => isDir(path.join(root, d))) ? [] : ['src']), `${surface}/assets`], created, true);
-  if (!exists(path.join(root, 'LICENSE'))) created.push('(LICENSE not written: choose one)');
+  if (!exists(path.join(root, 'LICENSE'))) created.push('(LICENSE not written: choose one and add it before `station check`)');
 }
 
 export default function init(opts) {

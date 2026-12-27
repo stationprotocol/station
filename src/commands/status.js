@@ -4,6 +4,8 @@ import path from 'node:path';
 import { chain, folderOf, readConfig, projectsOf, teamRoot, machineRoot, modulesAt } from '../lib/scope.js';
 import { kindOf, readManifest } from '../lib/manifest.js';
 import { exists, readJson, lsDirs, isDir, writeJson, read } from '../lib/fs.js';
+import { isWeb, secure } from '../lib/address.js';
+import { calendarIntervals } from '../lib/schedule.js';
 import { machineMap } from './where.js';
 
 /** Last run per routine, read from .station/runs/<agent>.json written by whatever scheduler runs the agent. */
@@ -51,7 +53,8 @@ async function publish(status, from) {
   const cfg = team ? readConfig(team) : null;
   const target = cfg?.publish || (team ? path.join(team, 'machines') : null);
   if (!target) throw new Error('no team to publish to: set `team` in the machine config and `publish` in the team config');
-  if (/^https?:\/\//.test(target)) {
+  if (isWeb(target)) {
+    secure(target, 'publish'); // before the key is read
     const headers = { 'content-type': 'application/json' };
     const key = process.env.STATION_KEY; // read from the environment only: no secret sits in the tree
     if (key) headers.authorization = `Bearer ${key}`;
@@ -74,15 +77,21 @@ export function routines(s) {
   return out;
 }
 
+/** One <dict> per time, in an <array> when there is more than one. */
+function calendar(cron) {
+  const dicts = calendarIntervals(cron).map((t) => `<dict>${Object.entries(t).map(([k, v]) => `<key>${k}</key><integer>${v}</integer>`).join('')}</dict>`);
+  return dicts.length === 1 ? dicts[0] : `<array>\n    ${dicts.join('\n    ')}\n  </array>`;
+}
+
 const ADAPTERS = {
   cron: (rs) => ['# station routines — paste into crontab -e', ...rs.filter((r) => r.cron).map((r) => `${r.cron} ${r.command} >> ${r.root}/.station/runs/${r.agent}.log 2>&1`),
     ...rs.filter((r) => !r.cron).map((r) => `# ${r.agent} ${r.routine}: ${r.cadence} — no cron; run by hand or on an event`)].join('\n'),
-  launchd: (rs) => rs.filter((r) => r.cron).map((r) => { const [min, hour] = r.cron.split(' '); return `<!-- ~/Library/LaunchAgents/center.station.${r.agent}.${r.routine}.plist -->
+  launchd: (rs) => rs.filter((r) => r.cron).map((r) => { let when; try { when = calendar(r.cron); } catch (e) { return `<!-- ${r.agent} ${r.routine}: no plist; ${e.message} -->`; } return `<!-- ~/Library/LaunchAgents/center.station.${r.agent}.${r.routine}.plist -->
 <?xml version="1.0" encoding="UTF-8"?>
 <plist version="1.0"><dict>
   <key>Label</key><string>center.station.${r.agent}.${r.routine}</string>
   <key>ProgramArguments</key><array><string>/bin/sh</string><string>-c</string><string>${r.command.replace(/&/g, '&amp;')}</string></array>
-  <key>StartCalendarInterval</key><dict>${hour !== '*' && !hour.includes('/') ? `<key>Hour</key><integer>${hour}</integer>` : ''}<key>Minute</key><integer>${min}</integer></dict>
+  <key>StartCalendarInterval</key>${when}
 </dict></plist>`; }).join('\n'),
   github: (rs) => ['name: station routines', 'on:', '  schedule:', ...rs.filter((r) => r.cron).map((r) => `    - cron: '${r.cron}'  # ${r.agent} ${r.routine}`), '  workflow_dispatch:', 'jobs:', '  run:', '    runs-on: ubuntu-latest', '    steps:', '      - uses: actions/checkout@v4', '      - uses: actions/setup-node@v4', '        with: { node-version: 20 }', ...rs.filter((r) => r.cron).map((r) => `      - run: npx @stationprotocol/station run @${r.agent.replace(/-agent$/, '')} ${r.routine}\n        if: github.event.schedule == '${r.cron}' || github.event_name == 'workflow_dispatch'`)].join('\n'),
 };
